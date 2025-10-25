@@ -72,7 +72,9 @@ public class Task {
     //Изменение файла с описанием
     public void editDescription() {
         try {
-            Path pathFile = Paths.get("TaskManager", getId() + ".txt");
+            Path currentDir = Paths.get(System.getProperty("user.dir"));
+            Path taskManagerFolder = currentDir.resolve("TaskManager");
+            Path pathFile = taskManagerFolder.resolve(getId() + ".txt");
 
             if (!Desktop.isDesktopSupported()) {
                 System.err.println("Desktop не поддерживается в этой системе");
@@ -109,7 +111,10 @@ public class Task {
     //Извлечение описания из файла
     public void viewDescription() {
         try {
-            Path pathFile = Paths.get("TaskManager", getId() + ".txt");
+            Path currentDir = Paths.get(System.getProperty("user.dir"));
+            Path taskManagerFolder = currentDir.resolve("TaskManager");
+            Path pathFile = taskManagerFolder.resolve(getId() + ".txt");
+            
             if (!Files.exists(pathFile)) {
                 System.err.println("Файл не существует: " + pathFile);
                 return;
@@ -251,3 +256,4 @@ public class Task {
         }
     }
 }
+
