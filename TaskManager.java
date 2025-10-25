@@ -14,7 +14,7 @@ public class TaskManager {
     private final Path taskManagerFolder;
 
     public TaskManager() {
-        this.taskManagerFolder = Paths.get("TaskManager");
+        this.taskManagerFolder = Paths.get(System.getProperty("user.dir")).resolve("TaskManager");
         createFolder();
         loadTasksFromJson();
     }
@@ -610,4 +610,5 @@ public class TaskManager {
             }
         }
     }
+
 }
